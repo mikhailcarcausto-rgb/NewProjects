@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>QB Projects Portfolio · Contracts & Procurement · Executive Presentation</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root{
+    --teck-blue:#001040; --teck-blue-soft:#1a2a5e;
+    --teck-orange:#FF9040; --teck-orange-light:#FFB070; --teck-orange-soft:#FFF0E0;
+    --bg-primary:#fff; --bg-secondary:#f7f8fa; --bg-tertiary:#f0f2f5;
+    --text-primary:#001040; --text-secondary:#4a5878; --text-muted:#8993a8;
+    --border:#e1e5ed; --border-soft:#eef0f4;
+    --success:#00A269; --warning:#FF9040; --danger:#d63b3b; --info:#3053E3;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg-secondary);color:var(--text-primary);font-family:Arial,'Segoe UI','Trebuchet MS',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+  body{padding:18px 24px 16px;min-height:100vh;}
+
+  header{display:flex;align-items:center;justify-content:space-between;padding:16px 26px;margin-bottom:14px;background:#fff;border-radius:8px;box-shadow:0 2px 8px rgba(0,16,64,.06);border-left:5px solid var(--teck-orange);}
+  .brand{display:flex;align-items:center;gap:22px}
+  .teck-logo{display:flex;align-items:center;gap:14px;color:var(--teck-blue);line-height:1;}
+  .teck-logo .logo-projects{display:flex;flex-direction:column;line-height:1.05;font-weight:700;font-size:13px;}
+  .teck-logo .logo-projects span:first-child{color:var(--teck-blue);font-weight:800;}
+  .teck-logo .logo-projects span:last-child{color:var(--text-secondary);font-weight:600;font-size:12px;}
+  .teck-logo .logo-slash{width:2px;height:38px;background:var(--teck-blue);transform:skewX(-18deg);}
+  .teck-logo .logo-teck{font-weight:900;font-size:34px;color:var(--teck-blue);letter-spacing:-0.02em;line-height:1;}
+  .header-divider{width:1px;height:42px;background:var(--border);}
+  .title-block h1{font-size:20px;font-weight:800;letter-spacing:-0.01em;margin-bottom:2px;}
+  .title-block .accent{color:var(--teck-orange);}
+  .title-block .subtitle{font-size:12px;color:var(--text-secondary);font-weight:600;}
+  .meta{display:flex;flex-direction:column;gap:4px;font-size:11px;color:var(--text-secondary);text-align:right;}
+  .meta .label{color:var(--text-muted);font-weight:600;}
+  .meta strong{color:var(--text-primary);font-weight:700;}
+  .pulse{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--success);margin-right:6px;animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+  .filter-bar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:#fff;border-radius:8px;padding:12px 18px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,16,64,.05);}
+  .filter-label{font-size:11px;font-weight:800;color:var(--teck-blue);letter-spacing:0.05em;text-transform:uppercase;}
+  .filter-buttons{display:flex;gap:6px;flex-wrap:wrap;}
+  .filter-btn{background:#fff;border:1.5px solid var(--border);border-radius:6px;padding:7px 12px;font-family:inherit;font-size:12px;font-weight:700;color:var(--text-secondary);cursor:pointer;transition:all .15s;}
+  .filter-btn:hover{border-color:var(--teck-orange);color:var(--teck-orange);}
+  .filter-btn.active{background:var(--teck-blue);border-color:var(--teck-blue);color:#fff;}
+  .status-dropdown{position:relative;}
+  .status-dropdown select{font-family:inherit;font-size:12px;font-weight:700;padding:7px 28px 7px 12px;border:1.5px solid var(--border);border-radius:6px;background:#fff;color:var(--text-secondary);cursor:pointer;appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path fill='%234a5878' d='M0 0l5 6 5-6z'/></svg>");background-repeat:no-repeat;background-position:right 10px center;}
+  .status-dropdown select:focus{outline:none;border-color:var(--teck-orange);}
+  .clear-btn{background:none;border:none;color:var(--danger);font-size:11px;font-weight:700;cursor:pointer;text-decoration:underline;padding:4px 8px;}
+  .clear-btn:disabled{color:var(--text-muted);text-decoration:none;cursor:default;}
+
+  .active-filters{font-size:11px;color:var(--text-secondary);margin-left:auto;}
+  .active-filters .chip{background:var(--teck-orange-soft);color:var(--teck-orange);border:1px solid var(--teck-orange);border-radius:4px;padding:2px 8px;margin-left:4px;font-weight:700;}
+
+  .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:14px;}
+  .kpi{background:#fff;border-radius:8px;padding:14px 16px;box-shadow:0 1px 4px rgba(0,16,64,.05);border-top:3px solid var(--teck-blue);}
+  .kpi.info{border-top-color:var(--info);}
+  .kpi.ok{border-top-color:var(--success);}
+  .kpi.warn{border-top-color:var(--warning);}
+  .kpi.alert{border-top-color:var(--danger);}
+  .kpi-label{font-size:10px;font-weight:800;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;}
+  .kpi-value{font-size:24px;font-weight:900;color:var(--teck-blue);line-height:1;}
+  .kpi-value .unit{font-size:11px;font-weight:700;color:var(--text-muted);margin-left:4px;}
+  .kpi-sub{font-size:11px;color:var(--text-secondary);font-weight:600;margin-top:4px;}
+
+  .grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px;margin-bottom:14px;}
+  .card{background:#fff;border-radius:8px;padding:14px 18px;box-shadow:0 1px 4px rgba(0,16,64,.05);}
+  .card-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;}
+  .card-title{font-size:13px;font-weight:800;color:var(--teck-blue);}
+  .card-sub{font-size:11px;color:var(--text-muted);font-weight:600;margin-top:2px;}
+  .card-tag{font-size:10px;font-weight:800;color:var(--teck-orange);background:var(--teck-orange-soft);padding:3px 8px;border-radius:4px;text-transform:uppercase;}
+  .chart-wrap{position:relative;height:240px;}
+
+  .table-card{background:#fff;border-radius:8px;padding:14px 18px;box-shadow:0 1px 4px rgba(0,16,64,.05);}
+  .table-wrap{overflow:auto;max-height:480px;border:1px solid var(--border-soft);border-radius:6px;}
+  table.contracts{width:100%;border-collapse:collapse;font-size:11px;}
+  table.contracts thead th{position:sticky;top:0;background:var(--teck-blue);color:#fff;text-align:left;padding:8px 10px;font-weight:800;font-size:10.5px;letter-spacing:0.03em;text-transform:uppercase;border-right:1px solid rgba(255,255,255,.12);cursor:pointer;user-select:none;white-space:nowrap;}
+  table.contracts thead th:hover{background:var(--teck-blue-soft);}
+  table.contracts thead th .sort-ind{font-size:9px;margin-left:4px;color:var(--teck-orange);}
+  table.contracts tbody td{padding:6px 10px;border-bottom:1px solid var(--border-soft);color:var(--text-primary);vertical-align:top;}
+  table.contracts tbody tr:hover{background:var(--bg-tertiary);}
+  table.contracts tbody td.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;}
+  .status-badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:800;text-transform:uppercase;}
+  .status-Executing{background:#e0eefe;color:#3053E3;}
+  .status-Bidding{background:#fff0e0;color:#FF9040;}
+  .status-Planning{background:#eef0f4;color:#4a5878;}
+  .status-Awarded{background:#e0f7ee;color:#00A269;}
+  .type-badge{display:inline-block;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:700;background:var(--bg-tertiary);color:var(--text-secondary);}
+  .table-meta{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:11px;color:var(--text-secondary);font-weight:600;}
+
+  footer{display:flex;justify-content:space-between;align-items:center;padding:14px 26px;background:#fff;border-radius:8px;box-shadow:0 1px 4px rgba(0,16,64,.05);font-size:11px;color:var(--text-muted);font-weight:600;margin-top:14px;}
+  .teck-mark{font-weight:900;font-size:18px;color:var(--teck-blue);letter-spacing:-0.02em;}
+
+  @media (max-width:1280px){.grid{grid-template-columns:1fr 1fr;}.kpis{grid-template-columns:repeat(3,1fr);}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="teck-logo">
+      <div class="logo-projects"><span>Projects</span><span>Proyectos</span></div>
+      <div class="logo-slash"></div>
+      <div class="logo-teck">Teck</div>
+    </div>
+    <div class="header-divider"></div>
+    <div class="title-block">
+      <h1>QB Projects Portfolio · <span class="accent">Contracts & Procurement</span></h1>
+      <div class="subtitle">Executive Presentation · Quebrada Blanca · Source: Unifier CMS</div>
+    </div>
+  </div>
+  <div class="meta">
+    <div><span class="pulse"></span><span class="label">Source:</span> <strong>Unifier CMS</strong></div>
+    <div><span class="label">Reporting Date:</span> <strong>05 May 2026</strong></div>
+    <div><span class="label">Prepared for:</span> <strong>Executive Leadership</strong></div>
+  </div>
+</header>
+
+<div class="filter-bar">
+  <div class="filter-label">Project</div>
+  <div class="filter-buttons" id="projectButtons">
+    <button class="filter-btn active" data-project="ALL">All</button>
+    <button class="filter-btn" data-project="QB TMF">QB TMF</button>
+    <button class="filter-btn" data-project="QBM Ship loader Rectification">QBM Ship Loader</button>
+    <button class="filter-btn" data-project="QB Supergene Facilities (SF) Demolition Project">QB Supergene</button>
+    <button class="filter-btn" data-project="QB2 Truck Shop Expansion">QB2 Truck Shop Expansion</button>
+    <button class="filter-btn" data-project="QB TMF UPGRADE-EXECUTION">QB TMF UPGRADE-EXECUTION</button>
+  </div>
+  <div class="filter-label" style="margin-left:14px;">Status</div>
+  <div class="status-dropdown">
+    <select id="statusSelect">
+      <option value="ALL">All Statuses</option>
+      <option value="Executing">Executing</option>
+      <option value="Bidding">Bidding</option>
+      <option value="Planning">Planning</option>
+      <option value="Awarded">Awarded</option>
+    </select>
+  </div>
+  <div class="filter-label" style="margin-left:14px;">Type</div>
+  <div class="status-dropdown">
+    <select id="typeSelect">
+      <option value="ALL">All Types</option>
+      <option value="Contract">Contract</option>
+      <option value="PO">PO</option>
+    </select>
+  </div>
+  <button class="clear-btn" id="clearBtn">Clear all filters</button>
+  <div class="active-filters" id="activeFilters"></div>
+</div>
+
+<section class="kpis" id="kpiSection">
+  <div class="kpi">
+    <div class="kpi-label">Total Contract Value</div>
+    <div class="kpi-value" id="kpi-total">—<span class="unit">USD M</span></div>
+    <div class="kpi-sub" id="kpi-total-sub">Filtered scope</div>
+  </div>
+  <div class="kpi info">
+    <div class="kpi-label">Records</div>
+    <div class="kpi-value" id="kpi-count">—<span class="unit">items</span></div>
+    <div class="kpi-sub" id="kpi-count-sub">— Contracts · — POs</div>
+  </div>
+  <div class="kpi ok">
+    <div class="kpi-label">Executing</div>
+    <div class="kpi-value" id="kpi-exec">—<span class="unit">items</span></div>
+    <div class="kpi-sub" id="kpi-exec-sub">— USD M</div>
+  </div>
+  <div class="kpi warn">
+    <div class="kpi-label">Bidding</div>
+    <div class="kpi-value" id="kpi-bid">—<span class="unit">items</span></div>
+    <div class="kpi-sub" id="kpi-bid-sub">— USD M</div>
+  </div>
+  <div class="kpi alert">
+    <div class="kpi-label">Planning</div>
+    <div class="kpi-value" id="kpi-plan">—<span class="unit">items</span></div>
+    <div class="kpi-sub" id="kpi-plan-sub">— USD M</div>
+  </div>
+</section>
+
+<section class="grid">
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <div class="card-title">Investment by Project</div>
+        <div class="card-sub">Sum of Project Amount · USD · click bar to filter</div>
+      </div>
+      <div class="card-tag">Volume</div>
+    </div>
+    <div class="chart-wrap"><canvas id="chartProjects"></canvas></div>
+  </div>
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <div class="card-title">Status Breakdown</div>
+        <div class="card-sub">Records by status · click slice to filter</div>
+      </div>
+      <div class="card-tag">Mix</div>
+    </div>
+    <div class="chart-wrap"><canvas id="chartStatus"></canvas></div>
+  </div>
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <div class="card-title">Type Breakdown</div>
+        <div class="card-sub">Contracts vs Purchase Orders · click to filter</div>
+      </div>
+      <div class="card-tag">Mix</div>
+    </div>
+    <div class="chart-wrap"><canvas id="chartType"></canvas></div>
+  </div>
+</section>
+
+<section class="table-card">
+  <div class="card-head">
+    <div>
+      <div class="card-title">Contract & PO Detail</div>
+      <div class="card-sub" id="tableSub">Filtered records · click any column header to sort</div>
+    </div>
+    <div class="card-tag">Detail</div>
+  </div>
+  <div class="table-wrap">
+    <table class="contracts" id="contractsTable">
+      <thead>
+        <tr>
+          <th data-key="code">CMS Code</th>
+          <th data-key="title">Title</th>
+          <th data-key="type">Type</th>
+          <th data-key="status">Status</th>
+          <th data-key="amt" class="num">Contract Value (USD)</th>
+          <th data-key="cn">Contract Number</th>
+          <th data-key="sd">Start Date</th>
+          <th data-key="ed">End Date</th>
+          <th data-key="agm">AGM Code</th>
+        </tr>
+      </thead>
+      <tbody id="contractsBody"></tbody>
+    </table>
+  </div>
+  <div class="table-meta">
+    <div id="tableCount">— records</div>
+    <div id="tableSum">Total: —</div>
+  </div>
+</section>
+
+<footer>
+  <div>Source · Oracle Unifier · UnifierContractsData.csv</div>
+  <div class="teck-mark">Teck</div>
+  <div>Quebrada Blanca — Contracts & Procurement</div>
+</footer>
+
+<script>
+/* DATA — extracted from UnifierContractsData.csv (5 target projects only) */
+const ROWS = [
+{p:"QB TMF",code:"CMS-000001",title:"QBM010-CM00001-Conceptual Engineering Study of Tai - QBM010-CM00001",type:"Contract",status:"Executing",amt:288811,cn:"QBM010-CM00001",sd:"15-10-2025",ed:"31-03-2026",agm:"AGM-000002"},
+{p:"QB TMF",code:"CMS-000002",title:"QBM010-CM00004-Servicios Profesionales K&G - QBM010-CM00004",type:"Contract",status:"Executing",amt:93653,cn:"QBM010-CM00004",sd:"15-09-2025",ed:"31-12-2026",agm:"AGM-000001"},
+{p:"QB TMF",code:"CMS-000003",title:"QBM010-CM00003-Conceptual Engineering for Separati - QBM010-CM00003",type:"Contract",status:"Executing",amt:444486,cn:"QBM010-CM00003",sd:"27-10-2025",ed:"30-05-2026",agm:"AGM-000003"},
+{p:"QB TMF",code:"CMS-000004",title:"QBM010-CM00006-Detailed Engineering for Second Sta - QBM010-CM00006",type:"Contract",status:"Executing",amt:626163,cn:"QBM010-CM00006",sd:"21-11-2025",ed:"23-04-2026",agm:"AGM-000004"},
+{p:"QB TMF",code:"CMS-000005",title:"QBM010-CM00009-Dehydration test shipping service - QBM010-CM00009",type:"PO",status:"Executing",amt:12039,cn:"QBM010-CM00009",sd:"",ed:"",agm:"AGM-000007"},
+{p:"QB TMF",code:"CMS-000006",title:"QBM010-CM00005-Dewatering Test Work - QBM010-CM00005",type:"PO",status:"Executing",amt:35650,cn:"QBM010-CM00005",sd:"",ed:"",agm:"AGM-000005"},
+{p:"QB TMF",code:"CMS-000007",title:"QBM010-CM00002-Seepage Engineering Support Service - QBM010-CM00002",type:"Contract",status:"Executing",amt:808565,cn:"QBM010-CM00002",sd:"27-10-2025",ed:"31-08-2026",agm:"AGM-000006"},
+{p:"QB TMF",code:"CMS-000008",title:"QBM010-MM00001-MM-AGR-00001 -Cyclones Cluster - QBM010-MM00001-MM-AGR-00001",type:"PO",status:"Executing",amt:1591132,cn:"AGR-00001",sd:"",ed:"",agm:"AGM-000008"},
+{p:"QB TMF",code:"CMS-000010",title:"QBM010-CM00010-Engineering Multidiscipline Service - QBM010-CM00010",type:"Contract",status:"Executing",amt:339757,cn:"QBM010-CM00010",sd:"29-12-2025",ed:"30-06-2026",agm:"AGM-000009"},
+{p:"QB TMF",code:"CMS-000009",title:"QBM010-CM00007-Cyclone Instal - QBM010-CM00007",type:"Contract",status:"Planning",amt:412158,cn:"",sd:"",ed:"",agm:""},
+{p:"QB TMF",code:"CMS-000011",title:"QBM010-MM00002-MM-AGR-00001 -Cyclones Structure - QBM010-MM00002-MM-AGR-00001",type:"PO",status:"Planning",amt:12000,cn:"",sd:"",ed:"",agm:""},
+{p:"QBM Ship loader Rectification",code:"CMS-000002",title:"QBM009-CM00008-Construction Management services fo - QBM009-CM00008",type:"Contract",status:"Executing",amt:380000,cn:"QBM009-CM00008",sd:"03-09-2025",ed:"31-03-2026",agm:"AGM-000003"},
+{p:"QBM Ship loader Rectification",code:"CMS-000003",title:"QBM009-CM00001-Rectificación del Equipo de Carguío - QBM009-CM00001",type:"Contract",status:"Executing",amt:11517303,cn:"QBM009-CM00001",sd:"22-07-2025",ed:"31-03-2026",agm:"AGM-000002"},
+{p:"QBM Ship loader Rectification",code:"CMS-000004",title:"QBM009-CM00011-Shiploader Support Services - QBM009-CM00011",type:"Contract",status:"Executing",amt:24157,cn:"QBM009-CM00011",sd:"18-11-2025",ed:"31-01-2026",agm:"AGM-000004"},
+{p:"QBM Ship loader Rectification",code:"CMS-000005",title:"QBM009-CM00003-QBM009 Shiploader Rectification Pro - QBM009-CM00003",type:"Contract",status:"Executing",amt:234274,cn:"QBM009-CM00003",sd:"11-08-2025",ed:"31-12-2025",agm:"AGM-000005"},
+{p:"QBM Ship loader Rectification",code:"CMS-000006",title:"QBM009-CM00009 -Lifting and Rigging Specialist for - QBM009-CM00009",type:"Contract",status:"Executing",amt:150000,cn:"QBM009-CM00009",sd:"20-10-2025",ed:"20-01-2026",agm:"AGM-000006"},
+{p:"QBM Ship loader Rectification",code:"CMS-000007",title:"QBM009-CM00004-Servicio de Control en Terreno - QBM009-CM00004",type:"Contract",status:"Executing",amt:220065,cn:"QBM009-CM00004",sd:"25-09-2025",ed:"31-12-2025",agm:"AGM-000007"},
+{p:"QBM Ship loader Rectification",code:"CMS-000008",title:"QBM009-CM00002-Asistencia Técnica Equipo Carguío - QBM009-CM00002",type:"Contract",status:"Executing",amt:740424,cn:"QBM009-CM00002",sd:"19-09-2025",ed:"28-02-2026",agm:"AGM-000008"},
+{p:"QBM Ship loader Rectification",code:"CMS-000009",title:"Ref. PO 135991-Shuttle Top Cover Belt - Ref. PO 135991",type:"PO",status:"Planning",amt:19422,cn:"",sd:"",ed:"",agm:""},
+{p:"QBM Ship loader Rectification",code:"CMS-000010",title:"Ref. PO 134176-Electrical cables (for chain) - Ref. PO 134176",type:"PO",status:"Planning",amt:25579,cn:"",sd:"",ed:"",agm:""},
+{p:"QBM Ship loader Rectification",code:"CMS-000011",title:"Ref. PO 133751-Structural Steel - Scope 2 - Ref. PO 133751",type:"PO",status:"Planning",amt:151089,cn:"",sd:"",ed:"",agm:""},
+{p:"QBM Ship loader Rectification",code:"CMS-000012",title:"Ref. PO 133087-DCS Spares - Ref. PO 133087",type:"PO",status:"Awarded",amt:17092,cn:"PO 133087",sd:"",ed:"",agm:"AGM-000022"},
+{p:"QBM Ship loader Rectification",code:"CMS-000013",title:"Ref. PO 133085-DCS Spares - Ref. PO 133085",type:"PO",status:"Awarded",amt:123,cn:"PO 133085",sd:"",ed:"",agm:"AGM-000021"},
+{p:"QBM Ship loader Rectification",code:"CMS-000014",title:"Ref. PO 133215-DCS Spares - Ref. PO 133215",type:"PO",status:"Planning",amt:37861,cn:"",sd:"",ed:"",agm:""},
+{p:"QBM Ship loader Rectification",code:"CMS-000018",title:"Ref. PO 132442-Instruments - Ref. PO 132442",type:"PO",status:"Awarded",amt:1405,cn:"PO 132442",sd:"",ed:"",agm:"AGM-000015"},
+{p:"QBM Ship loader Rectification",code:"CMS-000021",title:"Ref. PO 132704-Inductive Sensors - Ref. PO 132704",type:"PO",status:"Awarded",amt:162,cn:"PO 132704",sd:"",ed:"",agm:"AGM-000018"},
+{p:"QBM Ship loader Rectification",code:"CMS-000022",title:"Ref. PO 132218-Incremental Encoder - Ref. PO 132218",type:"PO",status:"Executing",amt:5801,cn:"PO 132218",sd:"",ed:"",agm:"AGM-000014"},
+{p:"QBM Ship loader Rectification",code:"CMS-000023",title:"Ref. PO 132695-Variable Frequency Drive - Ref. PO 132695",type:"PO",status:"Awarded",amt:30661,cn:"PO 132695",sd:"",ed:"",agm:"AGM-000017"},
+{p:"QBM Ship loader Rectification",code:"CMS-000024",title:"Ref. PO 134517-Structural Steel - Scope 3 - Ref. PO 134517",type:"PO",status:"Planning",amt:18606,cn:"",sd:"",ed:"",agm:""},
+{p:"QBM Ship loader Rectification",code:"CMS-000025",title:"Ref. PO 134143-Bolts 2 - Ref. PO 134143",type:"PO",status:"Planning",amt:2668,cn:"",sd:"",ed:"",agm:""},
+{p:"QBM Ship loader Rectification",code:"CMS-000027",title:"Gear Coupling Gear-ex FA size 60",type:"PO",status:"Executing",amt:13303,cn:"Quote 40.1",sd:"",ed:"",agm:"AGM-000011"},
+{p:"QBM Ship loader Rectification",code:"CMS-000028",title:"QBM009-CM00010-Servicio Asistencia Técnica Sensor - QBM009-CM00010",type:"Contract",status:"Executing",amt:6521,cn:"QBM009-CM00010",sd:"05-01-2026",ed:"27-02-2026",agm:"AGM-000009"},
+{p:"QBM Ship loader Rectification",code:"CMS-000029",title:"QBM009-CM00012-Servicio Asistencia Técnica Frenos - QBM009-CM00012",type:"Contract",status:"Executing",amt:30429,cn:"QBM009-CM00012",sd:"",ed:"27-02-2026",agm:"AGM-000010"},
+{p:"QBM Ship loader Rectification",code:"CMS-000030",title:"QBM009 Kit Coupling - Kit for Coupling",type:"PO",status:"Executing",amt:1197,cn:"QBM009-000001",sd:"",ed:"",agm:"AGM-000023"},
+{p:"QBM Ship loader Rectification",code:"CMS-000032",title:"Ref. PO 131700 - Instruments - Ref. PO 131700",type:"PO",status:"Planning",amt:1592,cn:"",sd:"",ed:"",agm:""},
+{p:"QB Supergene Facilities (SF) Demolition Project",code:"CMS-000001",title:"QBM005-CM00009-Mechanical Equipment Accreditation - QBM005-CM00009",type:"Contract",status:"Executing",amt:55084,cn:"QBM005-CM00009",sd:"26-04-2024",ed:"30-06-2026",agm:"AGM-000003"},
+{p:"QB Supergene Facilities (SF) Demolition Project",code:"CMS-000002",title:"QBM005-CM00006-Soporte Especializado de Ingeniería - QBM005-CM00006",type:"Contract",status:"Executing",amt:228234,cn:"QBM005-CM00006",sd:"18-08-2023",ed:"31-12-2024",agm:"AGM-000002"},
+{p:"QB Supergene Facilities (SF) Demolition Project",code:"CMS-000003",title:"QBM006-CM00002-Servicio Apoyo Profesionales - QBM006-CM00002",type:"Contract",status:"Executing",amt:291550,cn:"QBM006-CM00002",sd:"01-04-2023",ed:"31-12-2024",agm:"AGM-000004"},
+{p:"QB Supergene Facilities (SF) Demolition Project",code:"CMS-000004",title:"QBM006-CM00003-Desmantelamiento y demolición del A - QBM006-CM00003",type:"Contract",status:"Executing",amt:24435783,cn:"QBM006-CM00003",sd:"",ed:"10-12-2024",agm:"AGM-000006"},
+{p:"QB Supergene Facilities (SF) Demolition Project",code:"CMS-000005",title:"QBM005-CM00008-Arriendo de Camionetas Toyota Hilux - QBM005-CM00008",type:"Contract",status:"Executing",amt:113794,cn:"QBM005-CM00008",sd:"01-03-2024",ed:"30-06-2026",agm:"AGM-000005"},
+{p:"QB Supergene Facilities (SF) Demolition Project",code:"CMS-000006",title:"QBM006-CM00007 (PO130968)-ELAB. EXPEDIENTE DEMOLIC - QBM006-CM00007",type:"Contract",status:"Executing",amt:6146,cn:"QBM006-CM00007",sd:"07-07-2025",ed:"10-10-2025",agm:"AGM-000007"},
+{p:"QB Supergene Facilities (SF) Demolition Project",code:"CMS-000007",title:"QBM006-CM00010-Personal Transportation - QBM006-CM00010",type:"Contract",status:"Planning",amt:80000000,cn:"",sd:"",ed:"",agm:""},
+{p:"QB2 Truck Shop Expansion",code:"CMS-000001",title:"QBM005-CM00003-EPC Truck Shop - QBM005-CM00003",type:"Contract",status:"Executing",amt:78393553,cn:"QBM005-CM00003",sd:"19-02-2024",ed:"11-09-2025",agm:"AGM-000008"},
+{p:"QB2 Truck Shop Expansion",code:"CMS-000002",title:"QBM006-CM00002-Servicio Apoyo Profesionales - QBM006-CM00002",type:"Contract",status:"Executing",amt:285181,cn:"QBM006-CM00002",sd:"01-04-2023",ed:"31-03-2026",agm:"AGM-000005"},
+{p:"QB2 Truck Shop Expansion",code:"CMS-000003",title:"QBM005-CM00002-Permisos Teck QB2 - QBM005-CM00002",type:"Contract",status:"Executing",amt:87494,cn:"QBM005-CM00002",sd:"27-01-2023",ed:"30-06-2024",agm:"AGM-000003"},
+{p:"QB2 Truck Shop Expansion",code:"CMS-000004",title:"QBM005-CM00005-ITO - CTTO EPC - QBM005-CM00005",type:"Contract",status:"Executing",amt:978467,cn:"QBM005-CM00005",sd:"23-02-2024",ed:"31-12-2025",agm:"AGM-000009"},
+{p:"QB2 Truck Shop Expansion",code:"CMS-000005",title:"QBM005-CM00009-Mechanical Equipment Accreditation - QBM005-CM00009",type:"Contract",status:"Executing",amt:143218,cn:"QBM005-CM00009",sd:"26-04-2024",ed:"18-10-2025",agm:"AGM-000004"},
+{p:"QB2 Truck Shop Expansion",code:"CMS-000006",title:"QBM005-QB0512023-Ejecución de Calicatas TSE - QBM005-QB0512023",type:"Contract",status:"Executing",amt:74101,cn:"QBM005-QB0512023",sd:"28-05-2024",ed:"30-06-2024",agm:"AGM-000010"},
+{p:"QB2 Truck Shop Expansion",code:"CMS-000007",title:"QBM005-CM00008-Arriendo de Camionetas Toyota Hilux - QBM005-CM00008",type:"Contract",status:"Executing",amt:218061,cn:"QBM005-CM00008",sd:"01-03-2024",ed:"28-02-2026",agm:"AGM-000002"},
+{p:"QB2 Truck Shop Expansion",code:"CMS-000008",title:"QBM005-CM00007-Apoyo ORP - QBM005-CM00007",type:"Contract",status:"Executing",amt:69711,cn:"QBM005-CM00007",sd:"22-03-2024",ed:"28-02-2026",agm:"AGM-000007"},
+{p:"QB2 Truck Shop Expansion",code:"CMS-000009",title:"QBM005-CM00006-Soporte Especializado de Ingeniería - QBM005-CM00006",type:"Contract",status:"Executing",amt:306601,cn:"QBM005-CM00006",sd:"18-08-2023",ed:"30-06-2026",agm:"AGM-000001"},
+{p:"QB2 Truck Shop Expansion",code:"CMS-000010",title:"QBM005-QB0732023-Servicios de Ensayos Geotécnicos - QBM005-QB0732023",type:"Contract",status:"Executing",amt:22221,cn:"QBM005-QB0732023",sd:"27-05-2024",ed:"30-06-2024",agm:"AGM-000011"},
+{p:"QB2 Truck Shop Expansion",code:"CMS-000011",title:"QBM005-CM00011-Senior level planning and control - QBM005-CM00011",type:"Contract",status:"Executing",amt:12823,cn:"QBM005-CM00011",sd:"22-11-2024",ed:"30-04-2025",agm:"AGM-000014"},
+{p:"QB2 Truck Shop Expansion",code:"CMS-000012",title:"QBM005-CM00010-Asesoría presentación de estudios - QBM005-CM00010",type:"Contract",status:"Executing",amt:11529,cn:"QBM005-CM00010",sd:"04-09-2024",ed:"09-04-2025",agm:"AGM-000013"},
+{p:"QB2 Truck Shop Expansion",code:"CMS-000015",title:"QBM005-CM00013-Supply of key personnel - QBM005-CM00013",type:"Contract",status:"Executing",amt:269782,cn:"QBM005-CM00013",sd:"30-05-2025",ed:"31-07-2025",agm:"AGM-000016"},
+{p:"QB2 Truck Shop Expansion",code:"CMS-000016",title:"QBM005-MM00001-Compra de Salas Eléctricas - QBM005-MM00001",type:"PO",status:"Executing",amt:4681425,cn:"QBM005-MM00001",sd:"",ed:"",agm:"AGM-000006"},
+{p:"QB2 Truck Shop Expansion",code:"CMS-000017",title:"QBM005-MM00002-Manufacturing Trays Racks Warehouse - QBM005-MM00002",type:"PO",status:"Executing",amt:142297,cn:"QBM005-MM00002",sd:"",ed:"",agm:"AGM-000018"},
+{p:"QB2 Truck Shop Expansion",code:"CMS-000018",title:"QBM005-MM00003-Manufacturing Trays Racks Warehouse - QBM005-MM00003",type:"PO",status:"Executing",amt:119786,cn:"QBM005-MM00003",sd:"",ed:"",agm:"AGM-000019"},
+{p:"QB2 Truck Shop Expansion",code:"CMS-000019",title:"QBM005-MM00004-Manufacturing Trays Racks Warehouse - QBM005-MM00004",type:"PO",status:"Executing",amt:212300,cn:"QBM005-MM00004",sd:"",ed:"",agm:"AGM-000017"},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000001",title:"QBM010-MM00001-MM-AGR-00001-Cyclones Cluster - QBM010-MM00001-MM-AGR-00001",type:"PO",status:"Executing",amt:1591132,cn:"QBM010-MM00001",sd:"",ed:"28-05-2026",agm:"AGM-000001"},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000002",title:"QBM010-CM00007-Construction of Second Stage Tempo - QBM010-CM00007",type:"Contract",status:"Executing",amt:1364650,cn:"QBM010-CM00007",sd:"26-01-2026",ed:"30-07-2026",agm:"AGM-000002"},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000003",title:"QBM010-CM00008-Procurement Support Service to QB T - QBM010-CM00008",type:"Contract",status:"Executing",amt:161599,cn:"QBM010-CM00008",sd:"27-02-2026",ed:"31-08-2026",agm:"AGM-000004"},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000004",title:"QBM010-CM00012-Pick-up truck rental - QBM010-CM00012",type:"PO",status:"Executing",amt:72744,cn:"QBM010-CM00012",sd:"",ed:"",agm:"AGM-000003"},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000005",title:"QBM010-CM00011-Equipment Accreditation Services - QBM010-CM00011",type:"Contract",status:"Executing",amt:23232,cn:"QBM010-CM00011",sd:"02-02-2026",ed:"30-06-2026",agm:"AGM-000005"},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000006",title:"QBM010-CM00004 (Execution Works)-Professional Serv - QBM010-CM00004",type:"Contract",status:"Executing",amt:200396,cn:"QBM010-CM00004",sd:"01-01-2026",ed:"31-12-2026",agm:"AGM-000006"},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000007",title:"QBM010-CM00014-Quality Control (ITO) - QBM010-CM00014",type:"Contract",status:"Executing",amt:108311,cn:"QBM010-CM00014",sd:"20-02-2026",ed:"15-08-2026",agm:"AGM-000007"},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000009",title:"QBM010-MM00022-MM-AGR-00001-Actuated ON/OFF Valves - QBM010-MM00022",type:"PO",status:"Bidding",amt:9,cn:"",sd:"",ed:"",agm:""},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000010",title:"QBM010-MM00018-MM-AGR-00001-Fabricated Structural Steel",type:"PO",status:"Executing",amt:362525,cn:"QBM010-MM00018",sd:"",ed:"",agm:"AGM-000009"},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000011",title:"QBM010-MM00011-MM-AGR-00001-Flow Instrument - QBM010-MM00011",type:"PO",status:"Bidding",amt:11,cn:"",sd:"",ed:"",agm:""},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000013",title:"QBM010-CM00006-CO#2 WSP - Field Engineering - QBM010-CM00006",type:"Contract",status:"Executing",amt:1288582,cn:"QBM010-CM00006",sd:"16-03-2026",ed:"31-12-2026",agm:"AGM-000008"},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000014",title:"QBM010-MM00016-MM-AGR-00001-Level Instruments - QBM010-MM00016",type:"PO",status:"Bidding",amt:9,cn:"",sd:"",ed:"",agm:""},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000015",title:"QBM010-MM00008-MM-AGR-00001-Nuclear Instrument - QBM010-MM00008",type:"PO",status:"Bidding",amt:10,cn:"",sd:"",ed:"",agm:""},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000016",title:"QBM010-MM00014-MM-AGR-00001-Diesel Generator - QBM010-MM00014",type:"PO",status:"Bidding",amt:16,cn:"",sd:"",ed:"",agm:""},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000020",title:"QBM010-MM00006-MM-AGR-00001-Dry Type Transformer - QBM010-MM00006",type:"PO",status:"Bidding",amt:15,cn:"",sd:"",ed:"",agm:""},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000022",title:"QBM010-MM00010-MM-AGR-00001-Control And Communication - QBM010-MM00010",type:"PO",status:"Bidding",amt:11131,cn:"",sd:"",ed:"",agm:""},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000023",title:"QBM010-MM00012-MM-AGR-00001-Distribution and Lighting - QBM010-MM00012",type:"PO",status:"Bidding",amt:20,cn:"",sd:"",ed:"",agm:""},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000024",title:"QBM010-MM00013-MM-AGR-00001-Lightning Protection System - QBM010-MM00013",type:"PO",status:"Bidding",amt:157,cn:"",sd:"",ed:"",agm:""},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000025",title:"QBM010-MM00015-MM-AGR-00001-Automatic transfer switch - QBM010-MM00015",type:"PO",status:"Bidding",amt:15,cn:"",sd:"",ed:"",agm:""},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000026",title:"QBM010-MM00017-MM-AGR-00001-Manual Slurry Valves - QBM010-MM00017",type:"PO",status:"Bidding",amt:23,cn:"",sd:"",ed:"",agm:""},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000029",title:"QBM010-MM00001-MM-AGR-00001 -Cyclones Cluster - QBM010-MM00001",type:"PO",status:"Executing",amt:1370,cn:"QBM010-MM00001 A",sd:"10-04-2026",ed:"",agm:"AGM-000010"},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000030",title:"QBM010-CM00012 Mitta Pick-up truck rental",type:"Contract",status:"Executing",amt:72744,cn:"QBM010-CM00012",sd:"15-01-2026",ed:"15-07-2026",agm:"AGM-000011"},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000032",title:"QBM010-CM00015-Personal Transportation - QBM010-CM00015",type:"Contract",status:"Planning",amt:80000000,cn:"",sd:"",ed:"",agm:""},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000033",title:"QBM010-CM00010-Engineering Services TMF Execution - QBM010-CM00010",type:"Contract",status:"Executing",amt:72668,cn:"QBM010-CM00010",sd:"01-02-2026",ed:"30-06-2026",agm:"AGM-000012"},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000034",title:"QBM010-MM00023-MM-AGR-00001-Manual Valves - QBM010-MM00023",type:"PO",status:"Bidding",amt:22,cn:"",sd:"",ed:"",agm:""},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000035",title:"QBM010-MM00021-MM-AGR-00001-Knife Control Valve - QBM010-MM00021",type:"PO",status:"Bidding",amt:34,cn:"",sd:"",ed:"",agm:""},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000008",title:"QBM010-CM00013-Personnel internal transportation - QBM010-CM00013",type:"PO",status:"Planning",amt:123480000,cn:"",sd:"",ed:"",agm:""},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000021",title:"QBM010-MM00007-MM-AGR-00001-Process Control System - QBM010-MM00007",type:"PO",status:"Planning",amt:1,cn:"",sd:"",ed:"",agm:""},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000027",title:"QBM010-MM00019-MM-AGR-00001-Carbon Steel Spools - QBM010-MM00019",type:"PO",status:"Planning",amt:1,cn:"",sd:"",ed:"",agm:""},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000028",title:"QBM010-MM00020-MM-AGR-00001-Carbon Steel Spools - QBM010-MM00020",type:"PO",status:"Planning",amt:1,cn:"",sd:"",ed:"",agm:""},
+{p:"QB TMF UPGRADE-EXECUTION",code:"CMS-000031",title:"QBM010-CM00010-Engineering Multidiscipline Service - QBM010-CM00010",type:"Contract",status:"Planning",amt:67217740,cn:"",sd:"",ed:"",agm:""}
+];
+
+const PROJECT_LABELS = {
+  "QB TMF":"QB TMF",
+  "QBM Ship loader Rectification":"QBM Ship Loader",
+  "QB Supergene Facilities (SF) Demolition Project":"QB Supergene",
+  "QB2 Truck Shop Expansion":"QB2 Truck Shop Exp.",
+  "QB TMF UPGRADE-EXECUTION":"QB TMF Upgrade-Exec."
+};
+const PROJECT_ORDER = ["QB TMF","QBM Ship loader Rectification","QB Supergene Facilities (SF) Demolition Project","QB2 Truck Shop Expansion","QB TMF UPGRADE-EXECUTION"];
+const STATUS_COLORS = {Executing:"#3053E3",Bidding:"#FF9040",Planning:"#8993a8",Awarded:"#00A269"};
+const TYPE_COLORS = {Contract:"#001040",PO:"#FF9040"};
+const PROJECT_COLORS = ["#001040","#1a2a5e","#3053E3","#FF9040","#FFB070"];
+
+const fmtUSD = v=>{if(v>=1e9)return"$"+(v/1e9).toFixed(2)+"B";if(v>=1e6)return"$"+(v/1e6).toFixed(1)+"M";if(v>=1e3)return"$"+(v/1e3).toFixed(0)+"K";return"$"+Math.round(v);};
+const fmtMoney = v=>"$"+v.toLocaleString("en-US",{maximumFractionDigits:0});
+
+const filters = {project:"ALL",status:"ALL",type:"ALL"};
+let sortKey="amt", sortDir=-1;
+
+function filtered(){
+  return ROWS.filter(r=>{
+    if(!r.code)return false;
+    if(filters.project!=="ALL" && r.p!==filters.project)return false;
+    if(filters.status!=="ALL" && r.status!==filters.status)return false;
+    if(filters.type!=="ALL" && r.type!==filters.type)return false;
+    return true;
+  });
+}
+
+Chart.defaults.font.family="Arial,'Segoe UI',sans-serif";
+Chart.defaults.font.size=11;
+Chart.defaults.color="#4a5878";
+Chart.defaults.plugins.legend.display=false;
+Chart.defaults.plugins.tooltip.backgroundColor="#001040";
+Chart.defaults.plugins.tooltip.titleColor="#FF9040";
+Chart.defaults.plugins.tooltip.bodyColor="#fff";
+Chart.defaults.plugins.tooltip.borderColor="#FF9040";
+Chart.defaults.plugins.tooltip.borderWidth=1;
+Chart.defaults.plugins.tooltip.padding=10;
+Chart.defaults.plugins.tooltip.cornerRadius=6;
+
+let charts={};
+
+function renderProjectsChart(){
+  const data = filtered();
+  const sums = {};
+  PROJECT_ORDER.forEach(p=>sums[p]={amt:0,cnt:0});
+  data.forEach(r=>{ if(sums[r.p]){sums[r.p].amt+=r.amt;sums[r.p].cnt++;}});
+  const labels = PROJECT_ORDER.map(p=>PROJECT_LABELS[p]);
+  const values = PROJECT_ORDER.map(p=>sums[p].amt);
+  const counts = PROJECT_ORDER.map(p=>sums[p].cnt);
+  const bg = PROJECT_ORDER.map((p,i)=> filters.project==="ALL"||filters.project===p ? PROJECT_COLORS[i] : "#d9dde6");
+
+  if(charts.projects)charts.projects.destroy();
+  charts.projects = new Chart(document.getElementById("chartProjects"),{
+    type:"bar",
+    data:{labels,datasets:[{data:values,backgroundColor:bg,borderWidth:0,barPercentage:0.7,categoryPercentage:0.85,borderRadius:4}]},
+    options:{
+      indexAxis:"y",maintainAspectRatio:false,
+      layout:{padding:{right:90,left:4,top:4,bottom:4}},
+      scales:{x:{display:false,beginAtZero:true,grid:{display:false}},y:{grid:{display:false},ticks:{color:"#001040",font:{weight:"700",size:11}},border:{display:false}}},
+      plugins:{tooltip:{callbacks:{title:items=>items[0].label,label:item=>{const i=item.dataIndex;return [fmtUSD(values[i]), counts[i]+" records"];}}}},
+      onClick:(e,els)=>{ if(!els.length)return; const i=els[0].index; const p=PROJECT_ORDER[i]; setFilter("project", filters.project===p?"ALL":p); }
+    },
+    plugins:[{id:"vlbl",afterDatasetsDraw(c){const ctx=c.ctx;const meta=c.getDatasetMeta(0);ctx.save();ctx.font="700 11px Arial";ctx.textAlign="left";ctx.textBaseline="middle";meta.data.forEach((bar,i)=>{ctx.fillStyle="#FF9040";ctx.fillText(fmtUSD(values[i]),bar.x+8,bar.y);ctx.fillStyle="#8993a8";ctx.font="500 10px Arial";ctx.fillText("  · "+counts[i]+" rec",bar.x+8+ctx.measureText(fmtUSD(values[i])).width,bar.y);ctx.font="700 11px Arial";});ctx.restore();}}]
+  });
+}
+
+function renderDonut(canvasId, mapKeys, mapValues, colorMap, filterKey){
+  const bg = mapKeys.map(k=> filters[filterKey]==="ALL"||filters[filterKey]===k ? colorMap[k] : "#d9dde6");
+  if(charts[canvasId])charts[canvasId].destroy();
+  charts[canvasId] = new Chart(document.getElementById(canvasId),{
+    type:"doughnut",
+    data:{labels:mapKeys,datasets:[{data:mapValues,backgroundColor:bg,borderColor:"#fff",borderWidth:3,spacing:1}]},
+    options:{maintainAspectRatio:false,cutout:"58%",
+      plugins:{tooltip:{callbacks:{title:items=>items[0].label,label:item=>{const tot=mapValues.reduce((a,b)=>a+b,0);return item.parsed+" records ("+(tot?(item.parsed/tot*100).toFixed(1):0)+"%)";}}}},
+      onClick:(e,els)=>{if(!els.length)return; const k=mapKeys[els[0].index]; setFilter(filterKey, filters[filterKey]===k?"ALL":k);}
+    },
+    plugins:[{id:"ctr",afterDraw(c){const ctx=c.ctx;const{left,right,top,bottom}=c.chartArea;const cx=(left+right)/2,cy=(top+bottom)/2;ctx.save();ctx.textAlign="center";ctx.textBaseline="middle";const tot=mapValues.reduce((a,b)=>a+b,0);ctx.fillStyle="#001040";ctx.font="900 32px Arial";ctx.fillText(tot,cx,cy-8);ctx.fillStyle="#4a5878";ctx.font="700 9px Arial";ctx.fillText("RECORDS",cx,cy+12);ctx.restore();}},
+    {id:"slbl",afterDatasetsDraw(c){const ctx=c.ctx;const meta=c.getDatasetMeta(0);ctx.save();ctx.font="700 10px Arial";ctx.textBaseline="middle";meta.data.forEach((arc,i)=>{const v=mapValues[i];if(!v)return;const a=(arc.startAngle+arc.endAngle)/2;const r=arc.outerRadius+12;const x=arc.x+Math.cos(a)*r;const y=arc.y+Math.sin(a)*r;ctx.textAlign=Math.cos(a)>0?"left":"right";ctx.fillStyle=bg[i];ctx.fillText(mapKeys[i]+" · "+v,x,y);});ctx.restore();}}]
+  });
+}
+
+function renderStatusChart(){
+  const data=filtered();
+  const order=["Executing","Bidding","Planning","Awarded"];
+  const counts={};order.forEach(s=>counts[s]=0);
+  data.forEach(r=>{if(counts[r.status]!==undefined)counts[r.status]++;});
+  const keys=order.filter(s=>counts[s]>0);
+  renderDonut("chartStatus", keys, keys.map(k=>counts[k]), STATUS_COLORS, "status");
+}
+
+function renderTypeChart(){
+  const data=filtered();
+  const counts={Contract:0,PO:0};
+  data.forEach(r=>{if(counts[r.type]!==undefined)counts[r.type]++;});
+  const keys=["Contract","PO"];
+  renderDonut("chartType", keys, keys.map(k=>counts[k]), TYPE_COLORS, "type");
+}
+
+function renderKPIs(){
+  const data = filtered();
+  const total = data.reduce((s,r)=>s+r.amt,0);
+  const contracts = data.filter(r=>r.type==="Contract").length;
+  const pos = data.filter(r=>r.type==="PO").length;
+  const exec = data.filter(r=>r.status==="Executing");
+  const bid = data.filter(r=>r.status==="Bidding");
+  const plan = data.filter(r=>r.status==="Planning");
+
+  document.getElementById("kpi-total").innerHTML = (total/1e6).toFixed(1)+'<span class="unit">USD M</span>';
+  document.getElementById("kpi-total-sub").textContent = filters.project==="ALL"?`Across ${PROJECT_ORDER.length} projects`:`Project: ${PROJECT_LABELS[filters.project]}`;
+  document.getElementById("kpi-count").innerHTML = data.length+'<span class="unit">items</span>';
+  document.getElementById("kpi-count-sub").textContent = `${contracts} Contracts · ${pos} POs`;
+  document.getElementById("kpi-exec").innerHTML = exec.length+'<span class="unit">items</span>';
+  document.getElementById("kpi-exec-sub").textContent = (exec.reduce((s,r)=>s+r.amt,0)/1e6).toFixed(1)+" USD M";
+  document.getElementById("kpi-bid").innerHTML = bid.length+'<span class="unit">items</span>';
+  document.getElementById("kpi-bid-sub").textContent = (bid.reduce((s,r)=>s+r.amt,0)/1e6).toFixed(1)+" USD M";
+  document.getElementById("kpi-plan").innerHTML = plan.length+'<span class="unit">items</span>';
+  document.getElementById("kpi-plan-sub").textContent = (plan.reduce((s,r)=>s+r.amt,0)/1e6).toFixed(1)+" USD M";
+}
+
+function escapeHTML(s){return String(s||"").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+function renderTable(){
+  const data = filtered().slice();
+  data.sort((a,b)=>{
+    const av=a[sortKey], bv=b[sortKey];
+    if(typeof av==="number" && typeof bv==="number") return (av-bv)*sortDir;
+    return String(av||"").localeCompare(String(bv||""))*sortDir;
+  });
+  const body = document.getElementById("contractsBody");
+  body.innerHTML = data.map(r=>`
+    <tr>
+      <td><strong>${escapeHTML(r.code)||"—"}</strong></td>
+      <td title="${escapeHTML(r.title)}">${escapeHTML(r.title)||"—"}</td>
+      <td><span class="type-badge">${escapeHTML(r.type)||"—"}</span></td>
+      <td><span class="status-badge status-${escapeHTML(r.status)}">${escapeHTML(r.status)||"—"}</span></td>
+      <td class="num">${fmtMoney(r.amt)}</td>
+      <td>${escapeHTML(r.cn)||"—"}</td>
+      <td>${escapeHTML(r.sd)||"—"}</td>
+      <td>${escapeHTML(r.ed)||"—"}</td>
+      <td>${escapeHTML(r.agm)||"—"}</td>
+    </tr>`).join("");
+
+  document.querySelectorAll("#contractsTable thead th").forEach(th=>{
+    const old=th.querySelector(".sort-ind"); if(old)old.remove();
+    if(th.dataset.key===sortKey){
+      const span=document.createElement("span");
+      span.className="sort-ind";
+      span.textContent=sortDir>0?"▲":"▼";
+      th.appendChild(span);
+    }
+  });
+
+  document.getElementById("tableCount").textContent = data.length+" records";
+  document.getElementById("tableSum").textContent = "Total: "+fmtMoney(data.reduce((s,r)=>s+r.amt,0));
+}
+
+function setFilter(key,value){
+  filters[key]=value;
+  syncUI();
+  renderAll();
+}
+function syncUI(){
+  document.querySelectorAll("#projectButtons .filter-btn").forEach(b=>{
+    b.classList.toggle("active", b.dataset.project===filters.project);
+  });
+  document.getElementById("statusSelect").value=filters.status;
+  document.getElementById("typeSelect").value=filters.type;
+  const af=document.getElementById("activeFilters");
+  const chips=[];
+  if(filters.project!=="ALL")chips.push(`<span class="chip">${PROJECT_LABELS[filters.project]||filters.project}</span>`);
+  if(filters.status!=="ALL")chips.push(`<span class="chip">${filters.status}</span>`);
+  if(filters.type!=="ALL")chips.push(`<span class="chip">${filters.type}</span>`);
+  af.innerHTML = chips.length?("Active: "+chips.join(" ")):"";
+  document.getElementById("clearBtn").disabled = chips.length===0;
+}
+function renderAll(){
+  renderKPIs();
+  renderProjectsChart();
+  renderStatusChart();
+  renderTypeChart();
+  renderTable();
+}
+
+document.querySelectorAll("#projectButtons .filter-btn").forEach(btn=>{
+  btn.addEventListener("click",()=>setFilter("project",btn.dataset.project));
+});
+document.getElementById("statusSelect").addEventListener("change",e=>setFilter("status",e.target.value));
+document.getElementById("typeSelect").addEventListener("change",e=>setFilter("type",e.target.value));
+document.getElementById("clearBtn").addEventListener("click",()=>{filters.project="ALL";filters.status="ALL";filters.type="ALL";syncUI();renderAll();});
+
+document.querySelectorAll("#contractsTable thead th").forEach(th=>{
+  th.addEventListener("click",()=>{
+    const k=th.dataset.key;
+    if(sortKey===k){sortDir=-sortDir;}else{sortKey=k;sortDir=(k==="amt")?-1:1;}
+    renderTable();
+  });
+});
+
+syncUI();
+renderAll();
+</script>
+</body>
+</html>
